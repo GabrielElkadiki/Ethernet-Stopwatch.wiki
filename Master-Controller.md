@@ -1,0 +1,5 @@
+In the Master_Controller module, all the modules were pulled together to create the controllable stopwatch onto the FPGA board. To do this, another state machine was used. The nextstate is setWait whenever the encoder switch is on and will go directly to set state. The reset state is set whenever the stopwatch_reset button is pressed. upWait & downWait, wait for the start button and then transfer to their subsequent start state (up/down). Up & Down are exit when the stop button in clicked. The waiting states are used to load the values into the modules and set enables and other values before beginning the count up or count down.
+
+Within this module the 7 segment BCD is called for each of the values of the stopwatch and the refresh logic is placed right after.
+
+After the refresh logic, there is the sound control. Here the Adjustable clock divider is called which outputs a different clock based on the input value (it expects 0->9).
