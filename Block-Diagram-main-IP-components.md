@@ -1,0 +1,13 @@
+Master Controller: This is our main stopwatch IP package. It preforms all the base functionality of the stopwatch and has been then converted to an AXI peripheral. It connects to a 25MHz clock and connected to AXI port M04 of the AXI interconnect. 
+
+USB UART IP: This is a basic IP used to facilitate communication with the FPGA and the UART USB port. The MicroBlaze IP uses the USB port to allow the user to transfer C code into it without altering the bitstream within the FPGA. 
+
+Ethernet IP: This IP facilitates the communication between the ethernet port and the FPGA. The onboard Ethernet port has an IC between it and the FPGA board which enables TCP/IP communication as opposed to simple, but unreliable UDP communication. Due to the complexity of TCP/IP communication this IP is required to bridge the board and the Ethernet port through the IC that separates them. 
+
+MicroBlaze: This is a softcore processor that can be used to allow C code to be compiled and processed within the FPGA. The softcore processor uses the USB UART to transfer C code within it for execution from the User’s PC. It must be programmed using the Software Development Kit and communicates with the FPGA logic using AXI peripherals and Slave Registers. 
+
+AXI Peripheral and Interconnect: This IP bridges the FPGA logic with the MicroBlaze C code using AXI peripherals which are custom modules with Slave Registers which are stored in memory locations the C code can access and can be set to have Read/Write access. Our Master Controller has been modified to be an AXI peripheral which utilizes 9 Slave registers (8 for the stopwatch values, 1 for Start/Stop/Reset control) 
+
+Clocking wizard: The Clocking Wizard is an IP written in VHDL which facilitates clock dividing. It is driven by the system clock (It is imperative that it not be driven by any other clock!) and outputs a faster or slower clock based on requested clock speed. It cannot produce clocks slower than 5MHz. Maximum of two input clocks and 7 output clocks. Our design uses one input clock and 4 output clocks (100Mhz, 200MHz, 50Mhz & 25Mhz) 
+
+MIG 7 (RAM Interface) & AXI Memory Interconnect: This IP gives the MicroBlaze access to the FPGA’s DDR2 RAM. Due to the size of the server and resource requirements, it requires access to more power than the basic MicroBlaze memory can provide. Using the MIG 7 interface provides more RAM to the C program within the MicroBlaze and storage space. 
