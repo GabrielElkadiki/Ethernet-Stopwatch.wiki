@@ -1,0 +1,7 @@
+Our FPGA verification mostly relied on synthesis warnings, errors and the log console but for cases such as the up_down_counter which operates at high speeds, it was important to ensure the fractional values were adding correctly. We produced simple test benches to verify basic functionalities and then ran behavioral simulations using ModelSim (Vivado's built-in simulation tool)
+
+When it came to ethernet communication, the main method of ensuring packets were being sent at all was to use WireShark which monitors network traffic. Early attempts at the MicroBlaze server and some experimentation with UDP communication had to be tested using WireShark. 
+
+The easiest way to debug the C code was to simply print statements using xil_printf(). This printed statements directly to the SDK Console and was used extensively to monitor memory addresses, variables and specific cases. Since there was almost no wait time to recompile and re-program the board, this was the quickest method of testing. The SDK debugger was used to identify memory leaks and more serious bugs.
+
+The Python code was debugged using PyDev debugger. The Python application was relatively simple but there were early issues when it came to Python threading as the values needed to be updated whilst the GUI was maintaining itself. 
