@@ -1,0 +1,5 @@
+In order to nicely format and process the incoming packets and to automate the packet sending, we’ve developed a Python application using PyQt and python sockets. Its main function is to send packets which will set the state of the Master Controller and display the stopwatch values. 
+
+The Python GUI was made with PyQt, it acts as a module with inputs and outputs. The inputs start, stop and reset control the mode of the stopwatch by sending a “1”, “2” or “3” packet. After the packet is sent, the mode packet is set back to “0” to prevent sticky mode control. 
+
+The back end of this python program simply processes the incoming data packets and parses them into returnable integers by decoding and casting which are then set to the GUI. An important aspect of the back end is that the get_values() function must be run as a thread while the GUI is maintained and listening for inputs. This is accomplished with PyQt’s QTimer which runs a function at a specified frequency. For our purposes we update the displayed values every 1ms
