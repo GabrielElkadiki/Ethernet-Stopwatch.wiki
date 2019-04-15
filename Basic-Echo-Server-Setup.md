@@ -1,3 +1,0 @@
-The Ethernet port of the board is intricate in its design. It enables TCP/IP communication through an IC between the board and the port. Due to this, basic UDP communication was not possible or at least not simple to achieve. The easiest approach was establishing a MicroBlaze echo server.
-
-We were able to produce a working block design with minimal warnings. Our master XDC file had to be altered to set the Ethernet Reference clock. After we produced the block diagram, we then exported the hardware and launched the SDK. We created a new LWIP Echo Server Application project, set the BSP LWIP Ethernet speed to 100mbps and then finally tested functionality. The server now echoed back any string sent to it.
