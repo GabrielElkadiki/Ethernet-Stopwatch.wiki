@@ -1,3 +1,3 @@
-The goal of this project was to produce a functional count up & count down stopwatch using Verilog and to add new functionality using creative innovations. The basic design of the stopwatch required an up/down counter with the form MM:SS:FFFF and a way to set the values of the counter using a rotary encoder.
+The goal of this project was to produce a functional count up & count down stopwatch using Verilog and to add new functionality using creative innovations. The basic design of the stopwatch required an up/down counter with the form MM:SS:FFFF on a seven segment display and a way to set the values of the counter using a rotary encoder. Additional features include: Ethernet communication via MicroBlaze Server, Client side application for stopwatch control and display and Mono sound output.
 
-Main innovations focus on sound effects and Ethernet communication.
+This project won first place at the IEEE Carleton Winter FPGA Competition.
